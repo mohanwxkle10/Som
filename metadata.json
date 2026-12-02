@@ -1,0 +1,6 @@
+{
+  "name": "SomChat",
+  "description": "Modern multilingual messaging app with emerald green and gold branding, real-time Firestore chat, and Google Sign-In.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

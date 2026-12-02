@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account, PII, privacy preferences, and blocked list owned exclusively by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID"
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique lowercase handle (3-24 chars)"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (PII, owner-only)"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short biography up to 160 characters"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Profile photo URL"
+        },
+        "online": {
+          "type": "boolean",
+          "description": "Current online presence flag"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last seen server timestamp (FieldValue.serverTimestamp)"
+        },
+        "privacyLastSeen": {
+          "type": "string",
+          "enum": ["EVERYONE", "CONTACTS", "NOBODY"],
+          "description": "Who can see last seen"
+        },
+        "privacyOnlineStatus": {
+          "type": "string",
+          "enum": ["EVERYONE", "CONTACTS", "NOBODY"],
+          "description": "Who can see online indicator"
+        },
+        "privacyProfilePhoto": {
+          "type": "string",
+          "enum": ["EVERYONE", "CONTACTS", "NOBODY"],
+          "description": "Who can see profile photo"
+        },
+        "privacyGroupAdd": {
+          "type": "string",
+          "enum": ["EVERYONE", "CONTACTS", "NOBODY"],
+          "description": "Who can add user to groups"
+        },
+        "privateNotifications": {
+          "type": "boolean",
+          "description": "Hide message content on lock screen notifications"
+        },
+        "blockedUserIds": {
+          "type": "array",
+          "description": "List of blocked user IDs (max 100)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "username",
+        "displayName",
+        "email",
+        "bio",
+        "online",
+        "privacyLastSeen",
+        "privacyOnlineStatus",
+        "privacyProfilePhoto",
+        "privacyGroupAdd",
+        "privateNotifications",
+        "blockedUserIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible non-PII profile directory entry for SomChat users.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "username": {
+          "type": "string",
+          "description": "Unique lowercase handle"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short biography"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL"
+        },
+        "online": {
+          "type": "boolean",
+          "description": "Visible online flag"
+        },
+        "showOnlineStatus": {
+          "type": "boolean",
+          "description": "Whether online status is shared"
+        },
+        "showLastSeen": {
+          "type": "boolean",
+          "description": "Whether last seen is shared"
+        },
+        "showProfilePhoto": {
+          "type": "boolean",
+          "description": "Whether profile photo is shared"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last seen server timestamp"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "username",
+        "displayName",
+        "bio",
+        "online",
+        "showOnlineStatus",
+        "showLastSeen",
+        "showProfilePhoto",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique lowercase username reservation mapped to a userId.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID"
+        },
+        "username": {
+          "type": "string",
+          "description": "Lowercase username matching document ID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name for search preview"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "username",
+        "displayName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserContact": {
+      "title": "UserContact",
+      "description": "Saved SomChat contact in a user's personal contact list.",
+      "type": "object",
+      "properties": {
+        "contactUid": {
+          "type": "string",
+          "description": "Contact Firebase UID"
+        },
+        "username": {
+          "type": "string",
+          "description": "Contact username"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Contact display name"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp"
+        }
+      },
+      "required": [
+        "contactUid",
+        "username",
+        "displayName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct or group conversation metadata shared between participants.",
+      "type": "object",
+      "properties": {
+        "conversationType": {
+          "type": "string",
+          "enum": ["DIRECT", "GROUP"],
+          "description": "Conversation type"
+        },
+        "participantUids": {
+          "type": "array",
+          "description": "Participant Firebase UIDs"
+        },
+        "participantNames": {
+          "type": "object",
+          "description": "Map of UID to display name"
+        },
+        "participantPhotos": {
+          "type": "object",
+          "description": "Map of UID to optional avatar URL"
+        },
+        "lastMessageText": {
+          "type": "string",
+          "description": "Preview of last message"
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "description": "UID of last message sender"
+        },
+        "lastMessageStatus": {
+          "type": "string",
+          "enum": ["SENT", "DELIVERED", "READ"],
+          "description": "Delivery status of last message"
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last message"
+        },
+        "unreadCounts": {
+          "type": "object",
+          "description": "Map of UID to unread message integer count"
+        },
+        "typingUids": {
+          "type": "array",
+          "description": "UIDs currently typing"
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Creator UID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "conversationType",
+        "participantUids",
+        "participantNames",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageStatus",
+        "unreadCounts",
+        "typingUids",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message document inside a conversation with denormalized participantUids for local rule evaluation.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation ID"
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Sender Firebase UID"
+        },
+        "participantUids": {
+          "type": "array",
+          "description": "Denormalized participant UIDs matching parent conversation"
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content"
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["TEXT"],
+          "description": "Message content type"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SENT", "DELIVERED", "READ"],
+          "description": "Delivery status"
+        },
+        "replyToMessageId": {
+          "type": "string",
+          "description": "Optional replied message ID"
+        },
+        "replyToText": {
+          "type": "string",
+          "description": "Optional preview of replied message"
+        },
+        "replyToSenderName": {
+          "type": "string",
+          "description": "Optional sender name of replied message"
+        },
+        "forwarded": {
+          "type": "boolean",
+          "description": "Whether message was forwarded"
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "Whether message was edited"
+        },
+        "deleted": {
+          "type": "boolean",
+          "description": "Whether message was soft-deleted"
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Map of UID to emoji reaction"
+        },
+        "readBy": {
+          "type": "array",
+          "description": "UIDs that have read the message"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "conversationId",
+        "senderId",
+        "participantUids",
+        "text",
+        "messageType",
+        "status",
+        "forwarded",
+        "edited",
+        "deleted",
+        "reactions",
+        "readBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account and settings"
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/UserContact" },
+      "description": "User's personal saved contacts"
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII user directory profile"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Unique lowercase username claims"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversations shared among participants"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a conversation"
+    }
+  }
+}
